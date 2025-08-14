@@ -116,12 +116,17 @@ function touchEnd(e) {
     });
 
     if (dropTarget) {
-        if (dropTarget.classList.contains('area')) {
-            if (dropTarget.querySelector('.item') === null) {
-                dropTarget.appendChild(draggendItem);
-        }
-    } else if (dropTarget.classList.contains('neutralArea')) {
-            dropTarget.appendChild(draggendItem);
+          const targetArea = dropTarget.closest('.area, .neutralArea');
+
+
+        if (targetArea) {
+            if (targetArea.classList.contains('area')) {
+                if (targetArea.querySelector('.item') === null) {
+                    targetArea.appendChild(draggendItem);
+                }
+            } else if (targetArea.classList.contains('neutralArea')) {
+                targetArea.appendChild(draggendItem);
+            }
         }
     }
 
