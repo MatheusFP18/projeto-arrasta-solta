@@ -4,6 +4,8 @@ let areas = {
     c: null
 }
 
+let draggendItem = null;
+
 document.querySelectorAll('.item').forEach(item => {
     item.addEventListener('dragstart', dragStart);
     item.addEventListener('dragend', dragEnd);
@@ -14,6 +16,10 @@ document.querySelectorAll('.area').forEach(area => {
     area.addEventListener('dragleave', dragLeave);
     area.addEventListener('drop', drop);
 });
+
+item.addEventListener('touchstart', touchStart);
+item.addEventListener('touchend', touchEnd);
+item.addEventListener('touchmove', touchMove);
 
 document.querySelector('.neutralArea').addEventListener('dragover', dragOverNeutral);
 document.querySelector('.neutralArea').addEventListener('dragleave', dragLeaveNeutral);
@@ -86,5 +92,58 @@ function updateAreas() {
         document.querySelector('.areas').classList.add('correct');
     } else {
         document.querySelector('.areas').classList.remove('correct');
+    }
+}
+
+// Functions Mobile
+function touchStart(e) {
+    e.preventDefault();
+    draggendItem = e.currentTarget;
+    draggendItem.classList.add('dragging');
+}
+
+function touchEnd(e) {
+    if (!draggendItem) return;
+
+    let touch = e.changedTouches[0];
+    let dropTarget = document.elementFromPoint(touch.pageX, touch.pageY);
+
+    draggendItem.classList.remove('dragging');
+    draggendItem.style = '';
+
+    document.querySelectorAll('.area, .neutralArea').forEach(area => {
+        area.classList.remove('hover');
+    });
+
+    if (dropTarget) {
+        if (dropTarget.classList.contains('area')) {
+            if (dropTarget.querySelector('.item') === null) {
+                dropTarget.appendChild(draggendItem);
+        }
+    } else if (dropTarget.classList.contains('neutralArea')) {
+            dropTarget.appendChild(draggendItem);
+        }
+    }
+
+    draggendItem = null;
+    updateAreas();
+}
+
+
+function touchMove(e) {
+    e.preventDefault();
+    let touch = e.touches[0];
+    draggendItem.style.position = 'absolute';
+    draggendItem.style.left = `${touch.pageX - (draggendItem.offsetWidth / 2)}px`;
+    draggendItem.style.top = `${touch.pageY - (draggendItem.offsetHeight / 2)}px`;
+
+    let dropTarget = document.elementFromPoint(touch.pageX, touch.pageY);
+
+    document.querySelectorAll('.area, .neutralArea').forEach(area => {
+        area.classList.remove('hover');
+    });
+
+    if (dropTarget && (dropTarget.classList.contains('area') || dropTarget.classList.contains('neutralArea'))) {
+        dropTarget.classList.add('hover');
     }
 }
