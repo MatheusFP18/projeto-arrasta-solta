@@ -20,7 +20,7 @@ h1 {
 }
 
 .neutralArea {
-    width: 450px;
+    width: 400px;
     height: 150px;
     display: flex;
     justify-content: space-around;
@@ -45,7 +45,7 @@ h1 {
 }
 
 .areas {
-    width: 450px;
+    width: 400px;
     margin-top: 20px;
     display: flex;
 }
